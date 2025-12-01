@@ -1,0 +1,217 @@
+{% extends "base.html" %}
+
+{% block title %}Cuaca - Prediksi Harga Jahe{% endblock %}
+
+{% block content %}
+<div class="weather-container">
+    <div class="weather-header">
+        <h1><i class="fas fa-cloud-sun"></i> Data Cuaca dan Pengaruhnya terhadap Harga Jahe</h1>
+        <p>Informasi cuaca terkini dan analisis dampak terhadap produksi jahe</p>
+    </div>
+    
+    <div class="weather-overview">
+        <div class="weather-card">
+            <div class="weather-icon">
+                <i class="fas fa-sun"></i>
+            </div>
+            <div class="weather-info">
+                <h3>Jakarta, Indonesia</h3>
+                <p class="weather-desc">Cerah Berawan</p>
+                <p class="weather-temp">28°C</p>
+            </div>
+        </div>
+        
+        <div class="weather-details">
+            <div class="detail-item">
+                <i class="fas fa-tint"></i>
+                <div>
+                    <p class="detail-label">Kelembaban</p>
+                    <p class="detail-value">75%</p>
+                </div>
+            </div>
+            
+            <div class="detail-item">
+                <i class="fas fa-wind"></i>
+                <div>
+                    <p class="detail-label">Kecepatan Angin</p>
+                    <p class="detail-value">12 km/jam</p>
+                </div>
+            </div>
+            
+            <div class="detail-item">
+                <i class="fas fa-umbrella-beach"></i>
+                <div>
+                    <p class="detail-label">Tekanan Udara</p>
+                    <p class="detail-value">1013 hPa</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="weather-impact">
+        <div class="impact-header">
+            <h3><i class="fas fa-exclamation-triangle"></i> Dampak Cuaca terhadap Produksi Jahe</h3>
+        </div>
+        
+        <div class="impact-content">
+            <div class="impact-item positive">
+                <i class="fas fa-check-circle"></i>
+                <div class="impact-text">
+                    <h4>Kondisi Optimal</h4>
+                    <p>Suhu 24-30°C dengan kelembaban 70-80% sangat ideal untuk pertumbuhan jahe.</p>
+                </div>
+            </div>
+            
+            <div class="impact-item warning">
+                <i class="fas fa-exclamation-circle"></i>
+                <div class="impact-text">
+                    <h4>Peringatan</h4>
+                    <p>Suhu di atas 32°C atau di bawah 20°C dapat menghambat pertumbuhan jahe.</p>
+                </div>
+            </div>
+            
+            <div class="impact-item danger">
+                <i class="fas fa-times-circle"></i>
+                <div class="impact-text">
+                    <h4>Bahaya</h4>
+                    <p>Hujan lebat (>150mm/hari) dapat menyebabkan pembusukan akar pada tanaman jahe.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="weather-forecast">
+        <div class="forecast-header">
+            <h3><i class="fas fa-calendar-alt"></i> Ramalan Cuaca 7 Hari Kedepan</h3>
+        </div>
+        
+        <div class="forecast-container">
+            <div class="forecast-day">
+                <div class="forecast-date">Hari Ini</div>
+                <div class="forecast-icon">
+                    <i class="fas fa-sun"></i>
+                </div>
+                <div class="forecast-temp">28°C</div>
+                <div class="forecast-rain">10%</div>
+            </div>
+            
+            <div class="forecast-day">
+                <div class="forecast-date">Besok</div>
+                <div class="forecast-icon">
+                    <i class="fas fa-cloud-sun"></i>
+                </div>
+                <div class="forecast-temp">27°C</div>
+                <div class="forecast-rain">20%</div>
+            </div>
+            
+            <div class="forecast-day">
+                <div class="forecast-date">Kamis</div>
+                <div class="forecast-icon">
+                    <i class="fas fa-cloud-showers-heavy"></i>
+                </div>
+                <div class="forecast-temp">26°C</div>
+                <div class="forecast-rain">70%</div>
+            </div>
+            
+            <div class="forecast-day">
+                <div class="forecast-date">Jumat</div>
+                <div class="forecast-icon">
+                    <i class="fas fa-cloud-rain"></i>
+                </div>
+                <div class="forecast-temp">25°C</div>
+                <div class="forecast-rain">80%</div>
+            </div>
+            
+            <div class="forecast-day">
+                <div class="forecast-date">Sabtu</div>
+                <div class="forecast-icon">
+                    <i class="fas fa-cloud-sun"></i>
+                </div>
+                <div class="forecast-temp">26°C</div>
+                <div class="forecast-rain">30%</div>
+            </div>
+            
+            <div class="forecast-day">
+                <div class="forecast-date">Minggu</div>
+                <div class="forecast-icon">
+                    <i class="fas fa-sun"></i>
+                </div>
+                <div class="forecast-temp">27°C</div>
+                <div class="forecast-rain">15%</div>
+            </div>
+            
+            <div class="forecast-day">
+                <div class="forecast-date">Senin</div>
+                <div class="forecast-icon">
+                    <i class="fas fa-cloud"></i>
+                </div>
+                <div class="forecast-temp">26°C</div>
+                <div class="forecast-rain">40%</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="weather-data-table">
+        <div class="table-header">
+            <h3><i class="fas fa-table"></i> Data Historis Cuaca</h3>
+        </div>
+        
+        <div class="table-container">
+            <table class="weather-table">
+                <thead>
+                    <tr>
+                        <th>Tanggal</th>
+                        <th>Suhu (°C)</th>
+                        <th>Kelembaban (%)</th>
+                        <th>Curah Hujan (mm)</th>
+                        <th>Kecepatan Angin (km/jam)</th>
+                        <th>Harga Jahe (Rp/kg)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>2025-01-01</td>
+                        <td>27.5</td>
+                        <td>72</td>
+                        <td>45.2</td>
+                        <td>10</td>
+                        <td>17,800</td>
+                    </tr>
+                    <tr>
+                        <td>2025-01-02</td>
+                        <td>28.1</td>
+                        <td>75</td>
+                        <td>32.1</td>
+                        <td>12</td>
+                        <td>17,950</td>
+                    </tr>
+                    <tr>
+                        <td>2025-01-03</td>
+                        <td>26.8</td>
+                        <td>78</td>
+                        <td>89.5</td>
+                        <td>15</td>
+                        <td>18,200</td>
+                    </tr>
+                    <tr>
+                        <td>2025-01-04</td>
+                        <td>27.9</td>
+                        <td>74</td>
+                        <td>12.3</td>
+                        <td>8</td>
+                        <td>17,650</td>
+                    </tr>
+                    <tr>
+                        <td>2025-01-05</td>
+                        <td>28.5</td>
+                        <td>70</td>
+                        <td>5.0</td>
+                        <td>7</td>
+                        <td>17,500</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
