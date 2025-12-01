@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Prediksi Harga Jahe{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <div class="dashboard-header">
+        <h1><i class="fas fa-chart-line"></i> Dashboard Analitik</h1>
+        <p>Selamat datang, {{ username }}! Pantau harga jahe dan prediksi terkini</p>
+    </div>
+    
+    <div class="dashboard-stats">
+        <div class="stat-card">
+            <div class="stat-icon" style="background: linear-gradient(135deg, #22c55e, #16a34a);">
+                <i class="fas fa-dollar-sign"></i>
+            </div>
+            <div class="stat-content">
+                <h3>Harga Terkini</h3>
+                <p class="stat-value">Rp 18.500</p>
+                <p class="stat-desc">per kg</p>
+            </div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-icon" style="background: linear-gradient(135deg, #f59e0b, #d97706);">
+                <i class="fas fa-bolt"></i>
+            </div>
+            <div class="stat-content">
+                <h3>Prediksi Hari Ini</h3>
+                <p class="stat-value">Rp 19.200</p>
+                <p class="stat-desc">(+3.8%)</p>
+            </div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-icon" style="background: linear-gradient(135deg, #92400e, #a16207);">
+                <i class="fas fa-cloud-sun"></i>
+            </div>
+            <div class="stat-content">
+                <h3>Kondisi Cuaca</h3>
+                <p class="stat-value">Cerah</p>
+                <p class="stat-desc">Sesuai untuk panen</p>
+            </div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-icon" style="background: linear-gradient(135deg, #3b82f6, #2563eb);">
+                <i class="fas fa-chart-pie"></i>
+            </div>
+            <div class="stat-content">
+                <h3>Akurasi Model</h3>
+                <p class="stat-value">87.4%</p>
+                <p class="stat-desc">RNN-LSTM</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="dashboard-charts">
+        <div class="chart-container">
+            <div class="chart-header">
+                <h3><i class="fas fa-chart-line"></i> Harga Jahe 30 Hari Terakhir</h3>
+            </div>
+            <canvas id="priceChart"></canvas>
+        </div>
+        
+        <div class="chart-container">
+            <div class="chart-header">
+                <h3><i class="fas fa-cloud-sun-rain"></i> Prediksi Harga 7 Hari Kedepan</h3>
+            </div>
+            <canvas id="predictionChart"></canvas>
+        </div>
+    </div>
+    
+    <div class="dashboard-actions">
+        <button class="btn btn-primary" onclick="location.href='{{ url_for('prediction') }}'">
+            <i class="fas fa-calculator"></i> Buat Prediksi Baru
+        </button>
+        <button class="btn btn-secondary" onclick="location.href='{{ url_for('analysis') }}'">
+            <i class="fas fa-chart-bar"></i> Lihat Analisis Lengkap
+        </button>
+    </div>
+</div>
+
+<script>
+    // Price chart
+    const priceCtx = document.getElementById('priceChart').getContext('2d');
+    const priceChart = new Chart(priceCtx, {
+        type: 'line',
+        data: {
+            labels: ['1', '5', '10', '15', '20', '25', '30'],
+            datasets: [{
+                label: 'Harga Jahe (Rp)',
+                data: [15200, 15800, 16100, 15900, 16500, 17200, 18500],
+                borderColor: '#22c55e',
+                backgroundColor: 'rgba(34, 197, 94, 0.1)',
+                tension: 0.4,
+                fill: true
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    display: true
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: false
+                }
+            }
+        }
+    });
+    
+    // Prediction chart
+    const predCtx = document.getElementById('predictionChart').getContext('2d');
+    const predictionChart = new Chart(predCtx, {
+        type: 'bar',
+        data: {
+            labels: ['Hari 1', 'Hari 2', 'Hari 3', 'Hari 4', 'Hari 5', 'Hari 6', 'Hari 7'],
+            datasets: [{
+                label: 'Prediksi Harga (Rp)',
+                data: [18500, 18700, 19200, 18900, 19500, 19800, 20100],
+                backgroundColor: '#f59e0b',
+                borderColor: '#d97706',
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    display: true
+                }
+            }
+        }
+    });
+</script>
+{% endblock %}

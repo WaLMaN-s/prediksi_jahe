@@ -1,0 +1,307 @@
+{% extends "base.html" %}
+
+{% block title %}Analisis - Prediksi Harga Jahe{% endblock %}
+
+{% block content %}
+<div class="analysis-container">
+    <div class="analysis-header">
+        <h1><i class="fas fa-chart-bar"></i> Analisis Lengkap Harga Jahe</h1>
+        <p>Analisis mendalam tentang tren harga jahe dan faktor-faktor yang mempengaruhi</p>
+    </div>
+    
+    <div class="analysis-filters">
+        <div class="filter-group">
+            <label><i class="fas fa-calendar"></i> Periode</label>
+            <select id="periodFilter">
+                <option value="30">30 Hari Terakhir</option>
+                <option value="90">3 Bulan Terakhir</option>
+                <option value="365">1 Tahun Terakhir</option>
+                <option value="all">Semua Data</option>
+            </select>
+        </div>
+        
+        <div class="filter-group">
+            <label><i class="fas fa-cloud-sun"></i> Faktor Cuaca</label>
+            <select id="weatherFilter">
+                <option value="all">Semua Faktor</option>
+                <option value="temperature">Suhu</option>
+                <option value="humidity">Kelembaban</option>
+                <option value="rainfall">Curah Hujan</option>
+            </select>
+        </div>
+    </div>
+    
+    <div class="analysis-charts">
+        <div class="chart-container wide">
+            <div class="chart-header">
+                <h3><i class="fas fa-chart-line"></i> Tren Harga Jahe vs Faktor Cuaca</h3>
+            </div>
+            <canvas id="trendChart"></canvas>
+        </div>
+        
+        <div class="chart-container">
+            <div class="chart-header">
+                <h3><i class="fas fa-temperature-high"></i> Korelasi Suhu vs Harga</h3>
+            </div>
+            <canvas id="tempCorrelationChart"></canvas>
+        </div>
+        
+        <div class="chart-container">
+            <div class="chart-header">
+                <h3><i class="fas fa-tint"></i> Korelasi Kelembaban vs Harga</h3>
+            </div>
+            <canvas id="humidityCorrelationChart"></canvas>
+        </div>
+        
+        <div class="chart-container">
+            <div class="chart-header">
+                <h3><i class="fas fa-cloud-rain"></i> Korelasi Curah Hujan vs Harga</h3>
+            </div>
+            <canvas id="rainfallCorrelationChart"></canvas>
+        </div>
+        
+        <div class="chart-container wide">
+            <div class="chart-header">
+                <h3><i class="fas fa-percentage"></i> Distribusi Faktor Pengaruh</h3>
+            </div>
+            <canvas id="influenceChart"></canvas>
+        </div>
+    </div>
+    
+    <div class="analysis-insights">
+        <div class="insights-header">
+            <h3><i class="fas fa-lightbulb"></i> Wawasan Analisis</h3>
+        </div>
+        
+        <div class="insights-content">
+            <div class="insight-card">
+                <div class="insight-icon" style="background: #22c55e;">
+                    <i class="fas fa-arrow-up"></i>
+                </div>
+                <div class="insight-text">
+                    <h4>Harga Puncak</h4>
+                    <p>Harga jahe mencapai puncaknya pada bulan-bulan penghujan karena pasokan berkurang.</p>
+                </div>
+            </div>
+            
+            <div class="insight-card">
+                <div class="insight-icon" style="background: #f59e0b;">
+                    <i class="fas fa-cloud-rain"></i>
+                </div>
+                <div class="insight-text">
+                    <h4>Pengaruh Curah Hujan</h4>
+                    <p>Curah hujan tinggi (>200mm/bulan) berdampak negatif terhadap produksi jahe.</p>
+                </div>
+            </div>
+            
+            <div class="insight-card">
+                <div class="insight-icon" style="background: #92400e;">
+                    <i class="fas fa-thermometer-half"></i>
+                </div>
+                <div class="insight-text">
+                    <h4>Suhu Optimal</h4>
+                    <p>Suhu antara 24-30°C merupakan kondisi optimal untuk pertumbuhan jahe.</p>
+                </div>
+            </div>
+            
+            <div class="insight-card">
+                <div class="insight-icon" style="background: #3b82f6;">
+                    <i class="fas fa-calendar-alt"></i>
+                </div>
+                <div class="insight-text">
+                    <h4>Musim Panen</h4>
+                    <p>Musim panen utama terjadi pada bulan April-Juni, menyebabkan penurunan harga.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Trend chart
+    const trendCtx = document.getElementById('trendChart').getContext('2d');
+    const trendChart = new Chart(trendCtx, {
+        type: 'line',
+        data: {
+            labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+            datasets: [
+                {
+                    label: 'Harga Jahe (Rp/kg)',
+                    data: [15200, 15800, 16100, 15900, 16500, 17200, 18500, 18200, 17800, 17500, 18000, 18500],
+                    borderColor: '#22c55e',
+                    backgroundColor: 'rgba(34, 197, 94, 0.1)',
+                    tension: 0.4,
+                    yAxisID: 'y'
+                },
+                {
+                    label: 'Suhu Rata-rata (°C)',
+                    data: [26.5, 27.2, 28.1, 28.8, 29.5, 29.2, 28.8, 28.5, 27.9, 27.1, 26.8, 26.5],
+                    borderColor: '#f59e0b',
+                    backgroundColor: 'rgba(245, 158, 11, 0.1)',
+                    tension: 0.4,
+                    yAxisID: 'y1'
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            interaction: {
+                mode: 'index',
+                intersect: false,
+            },
+            scales: {
+                y: {
+                    type: 'linear',
+                    display: true,
+                    position: 'left',
+                    title: {
+                        display: true,
+                        text: 'Harga (Rp)'
+                    }
+                },
+                y1: {
+                    type: 'linear',
+                    display: true,
+                    position: 'right',
+                    title: {
+                        display: true,
+                        text: 'Suhu (°C)'
+                    },
+                    grid: {
+                        drawOnChartArea: false,
+                    },
+                }
+            }
+        }
+    });
+    
+    // Temperature correlation chart
+    const tempCtx = document.getElementById('tempCorrelationChart').getContext('2d');
+    const tempChart = new Chart(tempCtx, {
+        type: 'scatter',
+        data: {
+            datasets: [{
+                label: 'Suhu vs Harga',
+                data: [
+                    {x: 24.5, y: 15200}, {x: 25.2, y: 15500}, {x: 26.8, y: 16200}, 
+                    {x: 27.5, y: 16800}, {x: 28.1, y: 17200}, {x: 29.3, y: 17800}, 
+                    {x: 30.2, y: 17500}, {x: 29.8, y: 17000}, {x: 28.5, y: 16500}
+                ],
+                backgroundColor: 'rgba(34, 197, 94, 0.6)'
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                x: {
+                    title: {
+                        display: true,
+                        text: 'Suhu (°C)'
+                    }
+                },
+                y: {
+                    title: {
+                        display: true,
+                        text: 'Harga (Rp)'
+                    }
+                }
+            }
+        }
+    });
+    
+    // Humidity correlation chart
+    const humidityCtx = document.getElementById('humidityCorrelationChart').getContext('2d');
+    const humidityChart = new Chart(humidityCtx, {
+        type: 'scatter',
+        data: {
+            datasets: [{
+                label: 'Kelembaban vs Harga',
+                data: [
+                    {x: 65, y: 15200}, {x: 68, y: 15800}, {x: 72, y: 16500}, 
+                    {x: 75, y: 17200}, {x: 78, y: 17800}, {x: 80, y: 18200}, 
+                    {x: 82, y: 18500}, {x: 79, y: 18000}, {x: 76, y: 17500}
+                ],
+                backgroundColor: 'rgba(245, 158, 11, 0.6)'
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                x: {
+                    title: {
+                        display: true,
+                        text: 'Kelembaban (%)'
+                    }
+                },
+                y: {
+                    title: {
+                        display: true,
+                        text: 'Harga (Rp)'
+                    }
+                }
+            }
+        }
+    });
+    
+    // Rainfall correlation chart
+    const rainfallCtx = document.getElementById('rainfallCorrelationChart').getContext('2d');
+    const rainfallChart = new Chart(rainfallCtx, {
+        type: 'scatter',
+        data: {
+            datasets: [{
+                label: 'Curah Hujan vs Harga',
+                data: [
+                    {x: 50, y: 15200}, {x: 80, y: 15800}, {x: 120, y: 16500}, 
+                    {x: 180, y: 17200}, {x: 220, y: 17800}, {x: 250, y: 18500}, 
+                    {x: 280, y: 19200}, {x: 200, y: 18000}, {x: 150, y: 17000}
+                ],
+                backgroundColor: 'rgba(146, 64, 14, 0.6)'
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                x: {
+                    title: {
+                        display: true,
+                        text: 'Curah Hujan (mm)'
+                    }
+                },
+                y: {
+                    title: {
+                        display: true,
+                        text: 'Harga (Rp)'
+                    }
+                }
+            }
+        }
+    });
+    
+    // Influence chart
+    const influenceCtx = document.getElementById('influenceChart').getContext('2d');
+    const influenceChart = new Chart(influenceCtx, {
+        type: 'doughnut',
+        data: {
+            labels: ['Cuaca', 'Permintaan', 'Pasokan', 'Faktor Lain'],
+            datasets: [{
+                data: [45, 25, 20, 10],
+                backgroundColor: [
+                    '#22c55e',
+                    '#f59e0b',
+                    '#92400e',
+                    '#6b7280'
+                ],
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    position: 'bottom'
+                }
+            }
+        }
+    });
+</script>
+{% endblock %}
