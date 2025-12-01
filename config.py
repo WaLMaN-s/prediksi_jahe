@@ -3,13 +3,6 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-# Users for authentication (without database)
-USERS = {
-    'admin': 'admin123',
-    'user1': 'password1',
-    'user2': 'password2'
-}
-
 # API Configuration
 OPENWEATHER_API_KEY = os.getenv('OPENWEATHER_API_KEY', 'your_openweather_api_key_here')
 WEATHER_API_URL = 'http://api.openweathermap.org/data/2.5/weather'
