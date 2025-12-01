@@ -15,7 +15,6 @@
                 <i class="fas fa-seedling"></i>
                 <span>Prediksi Harga Jahe</span>
             </div>
-            {% if username %}
             <div class="nav-menu">
                 <a href="{{ url_for('dashboard') }}" class="nav-link {% if request.endpoint == 'dashboard' %}active{% endif %}">
                     <i class="fas fa-chart-line"></i> Dashboard
@@ -29,11 +28,7 @@
                 <a href="{{ url_for('weather') }}" class="nav-link {% if request.endpoint == 'weather' %}active{% endif %}">
                     <i class="fas fa-cloud-sun"></i> Cuaca
                 </a>
-                <a href="{{ url_for('logout') }}" class="nav-link">
-                    <i class="fas fa-sign-out-alt"></i> Logout
-                </a>
             </div>
-            {% endif %}
         </div>
     </nav>
 

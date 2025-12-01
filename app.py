@@ -1,62 +1,32 @@
-from flask import Flask, render_template, request, redirect, url_for, session, jsonify
-from config import USERS
+from flask import Flask, render_template, request, redirect, url_for, jsonify
 import os
 from datetime import datetime
 import json
 
 def create_app():
     app = Flask(__name__)
-    app.config.from_object('config.Config')
+    app.config['SECRET_KEY'] = 'your-secret-key-here'  # In production, use a proper secret key
     
-    # Routes
+    # Routes - Removed authentication requirement
     @app.route('/')
     def index():
-        if 'username' not in session:
-            return redirect(url_for('login'))
         return redirect(url_for('dashboard'))
-    
-    @app.route('/login', methods=['GET', 'POST'])
-    def login():
-        if request.method == 'POST':
-            username = request.form['username']
-            password = request.form['password']
-            
-            if username in USERS and USERS[username] == password:
-                session['username'] = username
-                return redirect(url_for('dashboard'))
-            else:
-                return render_template('login.html', error='Invalid credentials')
-        
-        return render_template('login.html')
-    
-    @app.route('/logout')
-    def logout():
-        session.pop('username', None)
-        return redirect(url_for('login'))
     
     @app.route('/dashboard')
     def dashboard():
-        if 'username' not in session:
-            return redirect(url_for('login'))
-        return render_template('dashboard.html', username=session['username'])
+        return render_template('dashboard.html')
     
     @app.route('/prediction')
     def prediction():
-        if 'username' not in session:
-            return redirect(url_for('login'))
-        return render_template('prediction.html', username=session['username'])
+        return render_template('prediction.html')
     
     @app.route('/analysis')
     def analysis():
-        if 'username' not in session:
-            return redirect(url_for('login'))
-        return render_template('analysis.html', username=session['username'])
+        return render_template('analysis.html')
     
     @app.route('/weather')
     def weather():
-        if 'username' not in session:
-            return redirect(url_for('login'))
-        return render_template('weather.html', username=session['username'])
+        return render_template('weather.html')
     
     # API routes for data
     @app.route('/api/historical_data')
